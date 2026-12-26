@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 440" width="1600" height="440" role="img" aria-label="NOIR v4.2 — terminal music player">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="55%" stop-color="#07070a"/>
+      <stop offset="100%" stop-color="#0d0a14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#b9b9c6"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="440" fill="url(#bg)"/>
+  <ellipse cx="300" cy="80" rx="420" ry="260" fill="url(#glow2)"/>
+  <ellipse cx="1320" cy="380" rx="460" ry="300" fill="url(#glow)"/>
+
+  <!-- terminal chrome -->
+  <g opacity="0.5">
+    <circle cx="56" cy="52" r="6" fill="#ff5f57"/>
+    <circle cx="80" cy="52" r="6" fill="#febc2e"/>
+    <circle cx="104" cy="52" r="6" fill="#28c840"/>
+  </g>
+  <text x="1544" y="58" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="17" fill="#5c5c6b" letter-spacing="2">NOIR.EXE</text>
+
+  <!-- equalizer bars -->
+  <g opacity="0.9">
+    <rect x="1252" y="196" width="9" height="58" rx="4" fill="#22d3ee" opacity="0.85"/>
+    <rect x="1272" y="172" width="9" height="106" rx="4" fill="#22d3ee" opacity="0.65"/>
+    <rect x="1292" y="208" width="9" height="34" rx="4" fill="#a855f7" opacity="0.85"/>
+    <rect x="1312" y="156" width="9" height="138" rx="4" fill="#a855f7" opacity="0.6"/>
+    <rect x="1332" y="186" width="9" height="78" rx="4" fill="#f472b6" opacity="0.8"/>
+    <rect x="1352" y="216" width="9" height="18" rx="4" fill="#f472b6" opacity="0.55"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="120" y="252" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="168" font-weight="800" fill="url(#word)" letter-spacing="18">NOIR</text>
+  <rect x="126" y="122" width="232" height="34" rx="17" fill="none" stroke="#3d3d4a" stroke-width="1.5"/>
+  <text x="242" y="146" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="16" fill="#8a8a94" letter-spacing="3">v4.2 · LOCAL-FIRST</text>
+
+  <rect x="122" y="288" width="620" height="4" rx="2" fill="url(#rule)"/>
+
+  <text x="122" y="342" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="26" fill="#e7e7ee">Your taste. Your library. Your terminal.</text>
+  <text x="122" y="380" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="19" fill="#7b7b88">RUST · RATATUI · SQLITE · MPV · ZERO TELEMETRY</text>
+</svg>
