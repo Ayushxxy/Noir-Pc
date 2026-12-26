@@ -14,18 +14,18 @@
   <img alt="License" src="https://img.shields.io/badge/license-GPLv3-3b82f6">
 </p>
 
-**[Download](#-download--install)** · **[Why a terminal](#-why-a-terminal-in-2026)** · **[Features](#-features)** · **[Shortcuts](#-keyboard-shortcuts)** · **[Settings](#-settings-decoded)** · **[How the brain works](#-how-jaadu-brain-works)** · **[FAQ](#-faq--troubleshooting)**
+**[Download](#-download--install)** · **[Features](#-features)** · **[Shortcuts](#-keyboard-shortcuts)** · **[Settings](#-settings-decoded)** · **[How the brain works](#-how-jaadu-brain-works)** · **[FAQ](#-faq--troubleshooting)**
 
 </div>
 
 ---
 
 > **Spotify knows your taste — and sells it.**
-> NOIR learns your taste and keeps it in **one `taste.db` file sitting next to the exe.** Your music streams from YouTube Music; your listening history never leaves your PC.
+> NOIR keeps your taste in one `taste.db` next to the exe. Audio streams from YouTube Music; your listening history stays on your PC.
 
-NOIR is an **open-source terminal client for YouTube Music on Windows** — the same idea as **Metrolist, Echo Music or Limusic** on other platforms, except it draws real album art inside your terminal with **Sixel / Kitty / half-block** graphics. Audio is resolved by `yt-dlp`, streamed through `mpv`, and lyrics come from `lrclib.net`. What stays **local** is your taste: one `taste.db` file next to the exe that powers the **Jaadu Brain** queue engine. No account, no login, no ads, no tracking.
+NOIR is a Rust TUI client for YouTube Music on Windows — the same idea as Metrolist, Echo Music or Limusic, built for a terminal instead of a GUI. Search goes through YouTube Music's InnerTube endpoint, `yt-dlp` resolves the stream, `mpv` plays it over a JSON IPC pipe; lyrics are fetched from `lrclib.net`, covers from `i.ytimg.com`. Album art renders with Sixel, Kitty graphics or half-blocks, whichever your terminal supports. Your listening data lives in a local SQLite file (`taste.db`) and drives the queue engine, Jaadu Brain.
 
-It is one small `.exe`. No installer, no service, no background daemon, no registry spam.
+It ships as a single `.exe` — no installer, no background service. Mouse and keyboard both work: click rows, drag the seekbar, right-click for menus, or use the shortcuts below.
 
 ---
 
@@ -72,31 +72,16 @@ It is one small `.exe`. No installer, no service, no background daemon, no regis
 
 | | Typical streaming app | **NOIR** |
 |---|---|---|
-| Where it runs | A GUI window, or a tab inside a browser | **Your terminal — the one you already have open** |
-| Interface | mouse, menus, animations | **keyboard-first: one key per action, mouse optional** |
-| Album art | a normal cover widget | **real album art drawn in the terminal (Sixel / Kitty / half-blocks)** |
-| RAM | ≈300–600 MB — most of it a bundled Chromium | **one native Rust binary; `mpv` is the only other process, and only while it plays** |
-| Install size | a few hundred MB (Electron / webview) | **one small `.exe` — no browser engine to ship** |
-| Your listening history | Their server | **`taste.db` on your disk** |
-| Recommendations | Optimised for ad revenue | **Optimised for your skip pattern** |
-| Needs an account | Yes | **Never** |
-| Works offline | Only with paid downloads | **Downloaded songs play offline; streaming needs a connection** |
-| Can you read the algorithm | No | **Yes — it's ~1,000 lines of `brain.rs`** |
+| RAM | ≈300–600 MB, most of it a bundled Chromium | **15–20 MB, plus `mpv` while a track plays** |
+| Install size | a few hundred MB (Electron / WebView2) | **a single `.exe`, no browser engine** |
+| Rendering | a GUI window or a browser tab | **your terminal — Sixel / Kitty / half-block art** |
+| Your listening history | their server | **`taste.db` on your disk** |
+| Recommendations | tuned for ad revenue | **tuned for your skip pattern** |
+| Needs an account | yes | **never** |
+| Works offline | paid downloads only | **downloaded songs play offline; streaming needs a connection** |
+| Can you read the algorithm | no | **yes — ~1,000 lines of `brain.rs`** |
 
-<sub>RAM figures are the usual range for Chromium-based players, because they ship a browser engine. NOIR ships none: it is a single Rust binary talking to `mpv` over a JSON IPC pipe.</sub>
-
----
-
-## 🖥 Why a terminal, in 2026?
-
-Because a music player does not need a browser.
-
-- **No browser engine.** No Electron, no Chromium, no WebView2. The whole UI is text cells, so the binary stays small and starts instantly instead of warming up a renderer for a second and a half.
-- **Still real album art.** NOIR draws actual covers with **Sixel**, **Kitty graphics**, or **half-blocks**, auto-detected at startup — square art, dominant-colour accents, the lot.
-- **Keyboard-first, not keyboard-only.** `Space` play/pause, `←`/`→` seek, `j` new mix, `z` focus mode. Everything is one keystroke; the mouse is there when you want it.
-- **It looks like *your* terminal.** NOIR borrows your font, your colours and your background instead of shipping its own theme.
-- **Zero alt-tabbing.** It sits in the window you already work in, next to your editor and your shell.
-- **Honest footprint.** No background daemon, no auto-updater, no telemetry endpoint, no registry keys. Close it and nothing is left running.
+<sub>RAM figure is NOIR's own footprint; `mpv` is a separate process and only exists while audio is playing.</sub>
 
 ---
 
@@ -112,7 +97,7 @@ Because a music player does not need a browser.
 >
 > If Windows shows **"Windows protected your PC"** → click **More info → Run anyway**. The exe is not code-signed (that costs money and would be a subscription), so SmartScreen warns on every unsigned app. Source is right here — you can build it yourself with Option B.
 
-**Requirements:** Windows 10/11 (x64) · an internet connection (playback streams from YouTube Music) · [Windows Terminal](https://aka.ms/terminal) strongly recommended for crisp, square album art. Songs in `downloads/` play offline — everything else needs the network.
+**Requirements:** Windows 10/11 (x64) · an internet connection for streaming · [Windows Terminal](https://aka.ms/terminal) for crisp, square album art.
 
 ### Option B — Build from source
 
