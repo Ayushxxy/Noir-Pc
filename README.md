@@ -1,30 +1,29 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="NOIR — terminal music player" width="100%">
+<img src="assets/banner.svg" alt="NOIR — YouTube Music client for the terminal" width="100%">
 
 <br>
 
-**The music player that lives in your terminal — and never phones home.**
+**A YouTube Music client that lives in your terminal — no account, no ads, no telemetry.**
 
 <p>
   <img alt="Platform" src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?logo=windows&logoColor=white">
   <img alt="Rust" src="https://img.shields.io/badge/Rust-2024%20edition-B7410E?logo=rust&logoColor=white">
-  <img alt="Version" src="https://img.shields.io/badge/version-4.2.0-22d3ee">
   <img alt="Telemetry" src="https://img.shields.io/badge/telemetry-none-16b981">
   <img alt="Ads" src="https://img.shields.io/badge/ads-none-a855f7">
   <img alt="License" src="https://img.shields.io/badge/license-GPLv3-3b82f6">
 </p>
 
-**[Download](#-download--install)** · **[Features](#-features)** · **[Shortcuts](#-keyboard-shortcuts)** · **[Settings](#-settings-decoded)** · **[How the brain works](#-how-jaadu-brain-works)** · **[FAQ](#-faq--troubleshooting)**
+**[Download](#-download--install)** · **[Why a terminal](#-why-a-terminal-in-2026)** · **[Features](#-features)** · **[Shortcuts](#-keyboard-shortcuts)** · **[Settings](#-settings-decoded)** · **[How the brain works](#-how-jaadu-brain-works)** · **[FAQ](#-faq--troubleshooting)**
 
 </div>
 
 ---
 
 > **Spotify knows your taste — and sells it.**
-> NOIR learns your taste and keeps it in **one `taste.db` file sitting next to the exe.** No account. No login. No cloud. No ads. No tracking. Just a terminal, your speakers, and music that actually fits the moment.
+> NOIR learns your taste and keeps it in **one `taste.db` file sitting next to the exe.** Your music streams from YouTube Music; your listening history never leaves your PC.
 
-NOIR is a **local-first music player for Windows** written in Rust. It plays through `mpv`, pulls audio through `yt-dlp`, reads lyrics, draws real album art inside your terminal using **Sixel / Kitty / half-block** graphics, and curates its own queues with a local learning engine called **Jaadu Brain**.
+NOIR is an **open-source terminal client for YouTube Music on Windows** — the same idea as **Metrolist, Echo Music or Limusic** on other platforms, except it draws real album art inside your terminal with **Sixel / Kitty / half-block** graphics. Audio is resolved by `yt-dlp`, streamed through `mpv`, and lyrics come from `lrclib.net`. What stays **local** is your taste: one `taste.db` file next to the exe that powers the **Jaadu Brain** queue engine. No account, no login, no ads, no tracking.
 
 It is one small `.exe`. No installer, no service, no background daemon, no registry spam.
 
@@ -73,12 +72,31 @@ It is one small `.exe`. No installer, no service, no background daemon, no regis
 
 | | Typical streaming app | **NOIR** |
 |---|---|---|
+| Where it runs | A GUI window, or a tab inside a browser | **Your terminal — the one you already have open** |
+| Interface | mouse, menus, animations | **keyboard-first: one key per action, mouse optional** |
+| Album art | a normal cover widget | **real album art drawn in the terminal (Sixel / Kitty / half-blocks)** |
+| RAM | ≈300–600 MB — most of it a bundled Chromium | **one native Rust binary; `mpv` is the only other process, and only while it plays** |
+| Install size | a few hundred MB (Electron / webview) | **one small `.exe` — no browser engine to ship** |
 | Your listening history | Their server | **`taste.db` on your disk** |
 | Recommendations | Optimised for ad revenue | **Optimised for your skip pattern** |
 | Needs an account | Yes | **Never** |
-| Works offline (downloaded songs) | Partly | **Yes — Offline Saved tab** |
-| RAM / CPU | Electron, hundreds of MB | **One native binary + `mpv`** |
+| Works offline | Only with paid downloads | **Downloaded songs play offline; streaming needs a connection** |
 | Can you read the algorithm | No | **Yes — it's ~1,000 lines of `brain.rs`** |
+
+<sub>RAM figures are the usual range for Chromium-based players, because they ship a browser engine. NOIR ships none: it is a single Rust binary talking to `mpv` over a JSON IPC pipe.</sub>
+
+---
+
+## 🖥 Why a terminal, in 2026?
+
+Because a music player does not need a browser.
+
+- **No browser engine.** No Electron, no Chromium, no WebView2. The whole UI is text cells, so the binary stays small and starts instantly instead of warming up a renderer for a second and a half.
+- **Still real album art.** NOIR draws actual covers with **Sixel**, **Kitty graphics**, or **half-blocks**, auto-detected at startup — square art, dominant-colour accents, the lot.
+- **Keyboard-first, not keyboard-only.** `Space` play/pause, `←`/`→` seek, `j` new mix, `z` focus mode. Everything is one keystroke; the mouse is there when you want it.
+- **It looks like *your* terminal.** NOIR borrows your font, your colours and your background instead of shipping its own theme.
+- **Zero alt-tabbing.** It sits in the window you already work in, next to your editor and your shell.
+- **Honest footprint.** No background daemon, no auto-updater, no telemetry endpoint, no registry keys. Close it and nothing is left running.
 
 ---
 
@@ -94,7 +112,7 @@ It is one small `.exe`. No installer, no service, no background daemon, no regis
 >
 > If Windows shows **"Windows protected your PC"** → click **More info → Run anyway**. The exe is not code-signed (that costs money and would be a subscription), so SmartScreen warns on every unsigned app. Source is right here — you can build it yourself with Option B.
 
-**Requirements:** Windows 10/11 (x64) · an internet connection · [Windows Terminal](https://aka.ms/terminal) strongly recommended for crisp, square album art.
+**Requirements:** Windows 10/11 (x64) · an internet connection (playback streams from YouTube Music) · [Windows Terminal](https://aka.ms/terminal) strongly recommended for crisp, square album art. Songs in `downloads/` play offline — everything else needs the network.
 
 ### Option B — Build from source
 
@@ -403,11 +421,19 @@ src/db.rs      SQLite schema + queries (tracks, moments, taste_state)
 
 ## ⚖️ Disclaimer
 
-NOIR is a **personal, local player**. It does not host, re-upload, or distribute any audio — it asks `yt-dlp`/`mpv` to fetch and play media you point it at, exactly like VLC or the `yt-dlp` CLI. Downloaded files are for your own offline listening. **You are responsible for complying with the terms of service of any source you use and with your local copyright law.** This project ships no content and is not affiliated with YouTube, Google, Spotify, or `mpv`.
+NOIR is a **personal YouTube Music client**, not a music catalogue. It does not host, re-upload, or distribute any audio — it asks `yt-dlp`/`mpv` to resolve and stream media, exactly like VLC or the `yt-dlp` CLI. Downloaded files are for your own offline listening. **You are responsible for complying with the terms of service of any source you use and with your local copyright law.** This project ships no content and is not affiliated with YouTube, Google, Spotify, or `mpv`.
 
 ---
 
 ## 🙏 Credits
+
+**NOIR follows the idea of these excellent open-source YouTube Music clients — credit where it's due:**
+
+- **[Metrolist](https://github.com/MetrolistGroup/Metrolist)** — Material Design YouTube Music client for Android (GPL-3.0).
+- **[Echo Music](https://github.com/EchoMusicApp/Echo-Music)** — ad-free Android YouTube Music client with synced lyrics (GPL-3.0).
+- **[Limusic](https://github.com/SimoHypers/limusic)** — native desktop YouTube Music client in Rust + Tauri + libmpv (GPL-3.0).
+
+NOIR is an independent Windows-terminal take on the same idea: a YouTube Music client with your own taste engine, no ads and no account. It shares no code with the projects above and is not affiliated with any of them.
 
 Rust community, `ratatui`, `crossterm`, `ratatui-image`, `rusqlite`, `image`, `reqwest`, and three excellent tools that do the heavy lifting: **[mpv](https://mpv.io)**, **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**, **[ffmpeg](https://ffmpeg.org)**. Lyrics by **[lrclib.net](https://lrclib.net)**.
 
