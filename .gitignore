@@ -1,0 +1,18 @@
+# Rust build artifacts
+target/
+Cargo.lock
+
+# Local NOIR user data & caches
+taste.db
+taste.db-wal
+taste.db-shm
+downloads/
+.noir_cache/
+mpv.log
+
+# Built binaries / installer output
+Output/
+noir.exe
+mpv.exe
+yt-dlp.exe
+ffmpeg.exe
